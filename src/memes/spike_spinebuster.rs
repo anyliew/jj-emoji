@@ -28,15 +28,15 @@ fn spike_spinebuster(images: Vec<InputImage>, _: Vec<String>, _: NoOptions) -> R
         let img = images[0].circle().resize_exact((50, 45));
         let mut surface = new_surface(bg.dimensions());
         let canvas = surface.canvas();
+        canvas.draw_image(&bg, (0, 0), None);
         if i < 10 {
             let (x, y) = one_locs[i];
             canvas.draw_image(&img, (x, y), None);
         }
-        if (27..=61).contains(&i) {
+        if (27..61).contains(&i) {
             let (x, y) = tow_locs[i - 27];
             canvas.draw_image(&img, (x, y), None);
         }
-        canvas.draw_image(&bg, (0, 0), None);
         Ok(surface.image_snapshot())
     };
 
